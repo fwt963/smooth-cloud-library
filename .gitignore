@@ -1,0 +1,7 @@
+# 客户本地配置与密钥，绝不入库
+handler-config.json
+**/handler-config.json
+*.token
+*.token.txt
+.openlist-token.txt
+**/.openlist-token.txt
