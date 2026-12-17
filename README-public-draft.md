@@ -4,7 +4,7 @@
   发布前须填完文中全部 TODO 标记，并补齐截图与英文版。
 -->
 
-[TODO-占位：项目图标，docs/icon.png]
+<p align="center"><img src="docs/icon.png" width="128" alt="Smooth Cloud Library 项目图标"></p>
 
 # Smooth Cloud Library · 私人影库方案
 
