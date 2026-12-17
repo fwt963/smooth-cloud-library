@@ -1,0 +1,80 @@
+<p align="center"><img src="docs/icon.png" width="128" alt="Smooth Cloud Library icon"></p>
+
+# Smooth Cloud Library
+
+Browse the films in your cloud drive with Stash, click to play over a direct CDN link, and seek without the mount layer getting in the way.
+
+No downloading films to local disk, no NAS — everything installs on one Windows PC. The setup guide is written for your AI agent to execute; you only make decisions, scan QR codes to log in, and verify the result.
+
+**[Full setup guide (Chinese)](私人影库方案-115完整版v0.3.1.md)** · **[Templates](templates-v0.3.1/)** · **[Acceptance checklist](templates-v0.3.1/验收清单.md)**
+
+Windows 10/11 64-bit · 115 cloud drive (membership) · v1 supports 115 only; other cloud drives are unverified and not promised
+
+[简体中文](README.md) · **English**
+
+> The full deployment guide is in Chinese, and the Chinese version is authoritative. This page is a summary; hand the Chinese guide to your AI agent — modern agents read Chinese fine.
+
+## Screenshots
+
+![Library list](docs/screenshots/library-list.png)
+
+![Direct-play button on the scene page](docs/screenshots/scene-direct-play.png)
+
+Screenshots use blind-test sample data (mainstream films), not a real private library.
+
+## How it works
+
+Four free tools on one Windows PC, talking only over localhost (127.0.0.1):
+
+| Component | Role |
+|---|---|
+| CloudDrive2 | Mounts 115 as a local drive letter so Stash can scan it; responsible for visibility, not playback |
+| Stash | Scans the mounted drive and builds the library for browsing and search; uses oshash fingerprints (head/tail reads only) |
+| OpenList | Exchanges a 115 file for a CDN direct link locally, bound to localhost, using a read-only account |
+| handler template + custom.js | The scene-page button wakes a local protocol handler: path translation, link exchange with a fixed User-Agent, link caching, automatic fallback, PotPlayer launch. Templates are ready-made; the AI only installs and fills in parameters |
+| PotPlayer | Plays straight from the CDN, launched with the same User-Agent used to obtain the link |
+
+Why mounted playback stutters when seeking: every seek through a mount layer is a slow random read against the cloud drive. Direct playback bypasses the mount — PotPlayer streams from the 115 CDN, where seeking is ordinary random access.
+
+One pitfall the guide works around: **115 direct links are signed for the User-Agent used to obtain them.** Play with a different UA and the CDN returns 403. The handler exchanges the link with a fixed UA and launches PotPlayer with the same UA via its `/user_agent` parameter, so the two always match.
+
+Also included: direct-link caching (repeat clicks don't re-hit the API), automatic fallback to the mounted path if link exchange fails, a read-only OpenList account for link exchange (never admin), autostart after reboot, and a written-down rate-limit discipline for the 115 API (one call per 2 seconds, one full scan, targeted rescans, stop and cool down at the first sign of throttling).
+
+Not in the base version: metadata matching/organizing (fingerprints, performers, tags, covers, dedup), cloud drives other than 115, in-browser direct-link playback, playback-progress write-back to Stash, and playback away from this PC. Local files don't need this at all — local playback is already smooth.
+
+## Getting started
+
+**Free and open source.** The full guide and templates are in this repository. Clone or download it and hand the guide to an AI agent that can operate your PC:
+
+1. The AI inventories your environment (Windows version, drive letters, ports, installed tools), then deploys OpenList, CloudDrive2 and Stash in the guide's order, and configures direct playback and autostart;
+2. You only step in to scan QR codes (two scan points), log in, click UAC confirmations, make decisions, and finally click play and drag the seek bar once yourself. Filling parameters, creating storage and accounts — the AI does that via APIs; it will not ask you to fill in complex form fields;
+3. Every step has a verification standard and a failure fallback; the AI must not claim "done" for anything it hasn't verified.
+
+Prerequisites: Windows 10/11 64-bit, a 115 membership account, a free drive letter for the mount, and enough local space for the Stash library (20 GB+ for tens of thousands of films). The first full scan can take hours at large scale.
+
+## Privacy and boundaries
+
+- **Secrets stay on your machine.** 115 login state, the read-only account password and login tokens live only in local files with tightened permissions — never in chat logs or sent to third-party sites. The handler never uses OpenList admin rights; the copyable "permanent token" in OpenList settings equals full admin and is explicitly banned by the guide.
+- **The 115 driver is a reverse-engineered interface.** OpenList states its team will not actively maintain it; if 115 changes its API, it may break until the driver updates. No promise of permanent availability.
+- **No promise of never being throttled.** The rate-limit discipline lowers the odds; it is not a guarantee. Don't hammer the same account from multiple devices and tools at once.
+- **Read-only.** Scanning and playback never delete or modify your film files.
+- **Single-PC boundary.** This PC must be on and logged in while you watch; no away-from-home access in the base version.
+- **Measured results.** Two blind tests on 2026-12-16 (single Windows 11 VM, 4 cores, 4–8 GB dynamic memory, virtual GPU without hardware decoding, 14 large sample films): round one passed acceptance 16/16, full chain auto-recovered ~75 seconds after reboot; round two was built from scratch by a desktop AI that had no part in developing the guide, using only the guide + templates, in 1 h 31 min wall clock including human wait time, acceptance 15/16 — the single failure was the executor leaking the read-only token into one line of chat output, immediately rotated and voided, with no leak in delivered files; the guide's secret-handling rules were tightened accordingly. Seeking conclusions hold; high-bitrate decoding smoothness and scan speed do not extrapolate to real hardware or tens of thousands of films.
+
+## Versions
+
+| Component | Adapted version | Source |
+|---|---|---|
+| Guide + templates | v0.3.1 | This repository |
+| Stash | v0.32.1 | Official stashapp GitHub |
+| OpenList | v4.2.10 (stable) | Official OpenListTeam channels |
+| CloudDrive2 | Windows core service, 1.2.4 in blind tests (free tier: 2 cloud drives, 1 mount) | Official site |
+| PotPlayer | Current 64-bit build | potplayer.tv |
+
+Install only from official sources — OpenList holds your cloud-drive authorization; an untrusted source means handing over your account.
+
+## License
+
+The guide and templates are open-sourced under the [MIT License](LICENSE). Stash, OpenList, CloudDrive2 and PotPlayer each remain under their own licenses and terms.
+
+**If this helps you organize your cloud films and seek without stutter, a ⭐ is appreciated.**
