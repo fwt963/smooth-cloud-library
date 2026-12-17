@@ -1,0 +1,16 @@
+{
+  "_说明": "复制本文件为 handler-config.json 后填真实值。只读账号密码单独放在 openlist-readonly-password.txt，token 缓存由 handler 自动登录生成；都不要发给任何人、不要进聊天记录、不要上传网盘。绝不要填 OpenList 设置页的永久令牌，那是 admin 等价权限。",
+  "ApiTimeoutSeconds": 15,
+  "CacheFile": "direct-link-cache.json",
+  "CacheTtlMinutes": 20,
+  "LogFile": "handler.log",
+  "MountDrive": "Y:",
+  "OpenListBaseUrl": "http://127.0.0.1:5244",
+  "OpenListMountPath": "",
+  "OpenListPasswordFile": "openlist-readonly-password.txt",
+  "OpenListTokenFile": "openlist-readonly-token.txt",
+  "OpenListUsername": "readonly",
+  "PotPlayerPath": "C:\\Program Files\\DAUM\\PotPlayer\\PotPlayerMini64.exe",
+  "ShowFallbackNotice": true,
+  "UserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) PrivateLibrary/0.2"
+}

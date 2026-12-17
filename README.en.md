@@ -73,6 +73,10 @@ Prerequisites: Windows 10/11 64-bit, a 115 membership account, a free drive lett
 
 Install only from official sources — OpenList holds your cloud-drive authorization; an untrusted source means handing over your account.
 
+## Support
+
+This is a personal project maintained in spare time; no response-time commitment. When opening an issue, please attach your executing AI's log and the step where it got stuck. If you hit account rate limits, stop and let it cool down first — do not retry repeatedly.
+
 ## License
 
 The guide and templates are open-sourced under the [MIT License](LICENSE). Stash, OpenList, CloudDrive2 and PotPlayer each remain under their own licenses and terms.
