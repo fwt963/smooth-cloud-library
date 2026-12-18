@@ -1,4 +1,4 @@
-# 客户本地配置与密钥，绝不入库
+# 用户本地配置与密钥，绝不入库
 handler-config.json
 **/handler-config.json
 *.token

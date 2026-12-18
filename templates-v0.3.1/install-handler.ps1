@@ -41,7 +41,7 @@ foreach ($browserKey in @(
             throw "已有 AutoLaunchProtocolsFromOrigins 策略不是合法 JSON，先备份并人工核对，不要直接覆盖：$browserKey"
         }
     }
-    # 保留客户已有的其他协议条目，只替换/新增 potplayerdirect 这一条
+    # 保留用户已有的其他协议条目，只替换/新增 potplayerdirect 这一条
     $entries = @($entries | Where-Object { $_.protocol -ne 'potplayerdirect' })
     $entries += [ordered]@{ protocol = 'potplayerdirect'; allowed_origins = @($StashOrigin) }
     $policyJson = ConvertTo-Json -InputObject @($entries) -Compress -Depth 4
@@ -60,7 +60,7 @@ if (-not (Test-Path -LiteralPath $configPath)) {
 }
 
 # 4. 只读账号密码文件与 token 缓存文件：不存在则建空文件并收紧 ACL（只许当前用户读写）
-#    密码文件由客户填只读账号密码；token 文件是 handler 自动登录后的 JWT 缓存，不要手工填
+#    密码文件由用户填只读账号密码；token 文件是 handler 自动登录后的 JWT 缓存，不要手工填
 #    OpenList 设置页的永久令牌（那是 admin 等价权限，绝不能用）。
 $passwordPath = Join-Path $HandlerDir 'openlist-readonly-password.txt'
 if (-not (Test-Path -LiteralPath $passwordPath)) {

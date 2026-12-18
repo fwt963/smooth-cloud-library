@@ -42,7 +42,7 @@ One pitfall the guide works around: **115 direct links are signed for the User-A
 
 Also included: direct-link caching (repeat clicks don't re-hit the API), automatic fallback to the mounted path if link exchange fails, a read-only OpenList account for link exchange (never admin), autostart after reboot, and a written-down rate-limit discipline for the 115 API (one call per 2 seconds, one full scan, targeted rescans, stop and cool down at the first sign of throttling).
 
-Not in the base version: metadata matching/organizing (fingerprints, performers, tags, covers, dedup), cloud drives other than 115, in-browser direct-link playback, playback-progress write-back to Stash, and playback away from this PC. Local files don't need this at all — local playback is already smooth.
+Not included in this guide: metadata matching/organizing (fingerprints, performers, tags, covers, dedup), cloud drives other than 115, in-browser direct-link playback, playback-progress write-back to Stash, and playback away from this PC. Local files don't need this at all — local playback is already smooth.
 
 ## Getting started
 
@@ -60,7 +60,7 @@ Prerequisites: Windows 10/11 64-bit, a 115 membership account, a free drive lett
 - **The 115 driver is a reverse-engineered interface.** OpenList states its team will not actively maintain it; if 115 changes its API, it may break until the driver updates. No promise of permanent availability.
 - **No promise of never being throttled.** The rate-limit discipline lowers the odds; it is not a guarantee. Don't hammer the same account from multiple devices and tools at once.
 - **Read-only.** Scanning and playback never delete or modify your film files.
-- **Single-PC boundary.** This PC must be on and logged in while you watch; no away-from-home access in the base version.
+- **Single-PC boundary.** This PC must be on and logged in while you watch; no away-from-home access in this guide.
 - **Measured results.** Two blind tests on 2026-12-16 (single Windows 11 VM, 4 cores, 4–8 GB dynamic memory, virtual GPU without hardware decoding, 14 large sample films): round one passed acceptance 16/16, full chain auto-recovered ~75 seconds after reboot; round two was built from scratch by a desktop AI that had no part in developing the guide, using only the guide + templates, in 1 h 31 min wall clock including human wait time, acceptance 15/16 — the single failure was the executor leaking the read-only token into one line of chat output, immediately rotated and voided, with no leak in delivered files; the guide's secret-handling rules were tightened accordingly. Seeking conclusions hold; high-bitrate decoding smoothness and scan speed do not extrapolate to real hardware or tens of thousands of films.
 
 ## Versions
