@@ -1,4 +1,4 @@
-﻿# install-handler.ps1 - 私人影库方案 v0.3.1.1 模板
+﻿# install-handler.ps1 - 私人影库方案 v0.3.1 模板
 # 作用：注册 potplayerdirect:// 协议、写 Chrome/Edge 免弹窗策略、
 #       初始化 handler 配置与只读账号密码/token 缓存文件并收紧权限。
 # 用法：在 handler 目录下运行  powershell -ExecutionPolicy Bypass -File .\install-handler.ps1

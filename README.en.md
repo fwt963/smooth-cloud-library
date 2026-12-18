@@ -8,7 +8,7 @@ No downloading films to local disk, no NAS — everything installs on one Window
 
 **[Full setup guide (Chinese)](私人影库方案-115完整版v0.3.1.md)** · **[Templates](templates-v0.3.1/)** · **[Acceptance checklist](templates-v0.3.1/验收清单.md)**
 
-Windows 10/11 64-bit · 115 cloud drive (membership) · v1 supports 115 only; other cloud drives are unverified and not promised
+Windows 10/11 64-bit · 115 cloud drive (membership) · only 115 has been tested so far; other cloud drives are unverified and not promised
 
 [简体中文](README.md) · **English**
 
@@ -53,7 +53,7 @@ Not included — and how you'd do each anyway:
 
 ## Getting started
 
-**Free and open source.** The full guide and templates are in this repository. Clone or download it and hand the guide to an AI agent that can operate your PC:
+**Free and open source.** The full guide and templates are in this repository. Download the zip from [Releases](https://github.com/fwt963/smooth-cloud-library/releases) (or clone the repository) and hand the guide to an AI agent that can operate your PC:
 
 1. The AI inventories your environment (Windows version, drive letters, ports, installed tools), then deploys OpenList, CloudDrive2 and Stash in the guide's order, and configures direct playback and autostart;
 2. You only step in to scan QR codes (two scan points), log in, click UAC confirmations, make decisions, and finally click play and drag the seek bar once yourself. Filling parameters, creating storage and accounts — the AI does that via APIs; it will not ask you to fill in complex form fields;
@@ -67,7 +67,7 @@ Prerequisites: Windows 10/11 64-bit, a 115 membership account, a free drive lett
 - **The 115 driver is a reverse-engineered interface.** OpenList states its team will not actively maintain it; if 115 changes its API, it may break until the driver updates. No promise of permanent availability.
 - **No promise of never being throttled.** The rate-limit discipline lowers the odds; it is not a guarantee. Don't hammer the same account from multiple devices and tools at once.
 - **Read-only.** Scanning and playback never delete or modify your film files.
-- **Single-PC boundary.** This PC must be on and logged in while you watch; no away-from-home access in this guide.
+- **Single-PC boundary.** This PC must be on and logged in while you watch; away-from-home playback via Tailscale is described above but not included in the single-PC guide steps.
 - **Measured results.** Two blind tests on 2026-12-16 (single Windows 11 VM, 4 cores, 4–8 GB dynamic memory, virtual GPU without hardware decoding, 14 large sample films): round one passed acceptance 16/16, full chain auto-recovered ~75 seconds after reboot; round two was built from scratch by a desktop AI that had no part in developing the guide, using only the guide + templates, in 1 h 31 min wall clock including human wait time, acceptance 15/16 — the single failure was the executor leaking the read-only token into one line of chat output, immediately rotated and voided, with no leak in delivered files; the guide's secret-handling rules were tightened accordingly. Seeking conclusions hold; high-bitrate decoding smoothness and scan speed do not extrapolate to real hardware or tens of thousands of films.
 
 ## Versions

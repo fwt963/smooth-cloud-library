@@ -1,4 +1,4 @@
-// custom.js - 私人影库方案 v0.3.1.1 模板
+// custom.js - 私人影库方案 v0.3.1 模板
 // 作用：在 Stash 场景页加「直连播放」按钮，点击后经 potplayerdirect:// 协议
 //       交给本地 handler 换 115 直链并启动 PotPlayer。
 // 安装位置：Stash 程序所在目录（即启动时的工作目录）下的 custom.js，

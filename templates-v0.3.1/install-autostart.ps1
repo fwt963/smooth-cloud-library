@@ -1,4 +1,4 @@
-﻿# install-autostart.ps1 - 私人影库方案 v0.3.1.1 模板
+﻿# install-autostart.ps1 - 私人影库方案 v0.3.1 模板
 # 作用：给 OpenList 和 Stash 建「登录后自动启动」计划任务（隐藏窗口、失败自动重启）。
 #       CloudDrive2 用它自己的开机自启设置，本脚本不代管，只在最后提醒核对。
 # 为什么用登录触发而不是系统服务：CloudDrive2 挂载的盘符在用户会话里，

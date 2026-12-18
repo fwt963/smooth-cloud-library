@@ -1,4 +1,4 @@
-﻿# potplayer-direct-handler.ps1 - 私人影库方案 v0.3.1.1 模板
+﻿# potplayer-direct-handler.ps1 - 私人影库方案 v0.3.1 模板
 # 作用：接住 potplayerdirect:// 链接，经本机 OpenList 换 115 CDN 直链，
 #       用固定 UA 启动 PotPlayer 直连播放；换链失败自动回退到挂载盘符路径。
 # 链接格式：
