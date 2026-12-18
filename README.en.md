@@ -73,6 +73,18 @@ Prerequisites: Windows 10/11 64-bit, a 115 membership account, a free drive lett
 
 Install only from official sources — OpenList holds your cloud-drive authorization; an untrusted source means handing over your account.
 
+## Other cloud drives / other players
+
+The skeleton is not hard-wired to 115 and PotPlayer. In principle, swapping in another cloud drive or another player and letting your AI adapt the setup should work:
+
+- **The skeleton transfers.** The scan chain mounts the drive as a drive letter for Stash to scan; the playback chain exchanges a direct link via local OpenList and feeds it to the player. The handler does only three things: receive the play link from the scene page, exchange it for a direct link, and launch the player with the same User-Agent used for the exchange. A different combination mostly means re-wiring those three joints, not starting over.
+- **Swapping the cloud drive means changing:** the OpenList driver and its login method; the mount method, depending on whether CloudDrive2 supports that drive (its support list is limited — drives not on it, such as Quark, need a detour like mounting via OpenList WebDAV, untested); and the rate-limit pacing, which must be re-derived for that drive's anti-abuse rules rather than copying 115's one-call-per-2-seconds.
+- **Swapping the player means changing:** launch arguments and how the UA is set. mpv has a `--user-agent=<string>` option; VLC has `--http-user-agent` (verify it actually takes effect in your version). For any other player, first check its own docs for a way to set the UA — without one, UA-signed direct links won't play.
+
+**Note: only 115 + PotPlayer has actually been tested (two blind tests). Other combinations are unverified and not promised.** Whether a drive's direct links are UA-signed, how strict its rate limits are, and whether the scan chain works at all cannot be carried over from 115, and a tool's support list is not proof of a working setup.
+
+If you try another combination, please open an issue or PR with your results — which drive, which player, what you changed, where you got stuck. One verified combination at a time; the compatibility table gets built together.
+
 ## Support
 
 This is a personal project maintained in spare time; no response-time commitment. When opening an issue, please attach your executing AI's log and the step where it got stuck. If you hit account rate limits, stop and let it cool down first — do not retry repeatedly.
