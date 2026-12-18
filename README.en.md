@@ -16,6 +16,8 @@ Windows 10/11 64-bit · 115 cloud drive (membership) · v1 supports 115 only; ot
 
 ## Screenshots
 
+![Demo: click Direct Play on the scene page, PotPlayer opens and seeking recovers instantly](docs/demo.gif)
+
 ![Library list](docs/screenshots/library-list.png)
 
 ![Direct-play button on the scene page](docs/screenshots/scene-direct-play.png)

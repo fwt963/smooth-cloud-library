@@ -1,0 +1,43 @@
+name: 适配回报 / Adaptation report
+description: 用其他网盘或播放器试通了（或没试通），回报结果
+title: "[适配] "
+labels: ["adaptation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本方案只实测过 115 + PotPlayer。其他组合试通与否都欢迎回报，
+        攒够样本后会写进 README 的适配表。**不要贴密码、token、直链原文。**
+  - type: input
+    id: combo
+    attributes:
+      label: 网盘 + 播放器组合
+      placeholder: 如 123云盘 + mpv
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: 结果
+      options:
+        - 跑通了，拖动丝滑
+        - 跑通了，但有问题
+        - 没跑通
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: 改了什么
+      description: OpenList 驱动/登录方式、挂载方式、限速节奏、播放器启动参数与 UA 设置、handler 改动
+    validations:
+      required: true
+  - type: textarea
+    id: pitfalls
+    attributes:
+      label: 踩到的坑
+      description: 直链签名、限流、扫库链等与 115 不同的地方
+  - type: input
+    id: ai-tool
+    attributes:
+      label: 执行 AI 工具

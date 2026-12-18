@@ -14,6 +14,8 @@ Windows 10/11 64 位 · 115 网盘（会员） · 第一版只支持 115，其�
 
 ## 界面速览
 
+![演示：场景页点「直连播放」，PotPlayer 打开后拖动进度条秒恢复](docs/demo.gif)
+
 ![片库列表页](docs/screenshots/library-list.png)
 
 ![场景页「直连播放」按钮](docs/screenshots/scene-direct-play.png)

@@ -1,0 +1,53 @@
+name: 问题求助 / Bug report
+description: 照方案搭建或使用时卡住了
+title: "[求助] "
+labels: ["help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        个人项目、业余维护，不承诺答疑时效。信息越全，越容易定位。
+        **不要贴密码、token、直链原文**，日志里有请先打码。
+  - type: input
+    id: drive
+    attributes:
+      label: 网盘
+      description: 如 115；其他网盘请注明
+      placeholder: 115
+    validations:
+      required: true
+  - type: input
+    id: player
+    attributes:
+      label: 播放器
+      placeholder: PotPlayer
+    validations:
+      required: true
+  - type: input
+    id: ai-tool
+    attributes:
+      label: 执行 AI 工具
+      description: 帮你搭建的 AI 是什么、什么版本/模式（如全自动执行）
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: 卡在哪一步
+      description: 方案文档的步骤号或验收清单项号
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: 执行日志与报错原文
+      description: AI 的执行记录、handler 日志、报错截图文字；密钥打码
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: 版本
+      description: 方案版本、Stash / OpenList / CloudDrive2 / 播放器版本、Windows 版本
+    validations:
+      required: true
