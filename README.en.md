@@ -42,7 +42,14 @@ One pitfall the guide works around: **115 direct links are signed for the User-A
 
 Also included: direct-link caching (repeat clicks don't re-hit the API), automatic fallback to the mounted path if link exchange fails, a read-only OpenList account for link exchange (never admin), autostart after reboot, and a written-down rate-limit discipline for the 115 API (one call per 2 seconds, one full scan, targeted rescans, stop and cool down at the first sign of throttling).
 
-Not included in this guide: metadata matching/organizing (fingerprints, performers, tags, covers, dedup), cloud drives other than 115, in-browser direct-link playback, playback-progress write-back to Stash, and playback away from this PC. Local files don't need this at all — local playback is already smooth.
+Not included — and how you'd do each anyway:
+
+- **Metadata matching/organizing** (fingerprints, performers, tags, covers, dedup): use Stash's built-in stash-box identification against StashDB / ThePornDB etc. (account required, some invite-only), matching by fingerprint or filename/code. This guide leaves titles as raw filenames; identification steps are not included or blind-tested — see the Stash docs.
+- **Cloud drives other than 115**: see "Other drives / other players" below. The skeleton transfers; per-drive signing/rate-limit behavior does not. Unverified, not promised.
+- **In-browser direct-link playback**: patch custom.js so the scene-page player source is swapped for the CDN direct link, bypassing local transcoding. Limits: browsers only play mp4/H.264-class formats, and whether the 115 CDN allows cross-origin playback is untested. Not implemented.
+- **Playback-progress write-back**: the player would report progress on pause/exit and the handler would write it back via the Stash GraphQL API. Feasible, not implemented.
+- **Playback away from this PC**: use Tailscale. Put the home PC and your travel device on the same tailnet (100.x addresses), expose Stash/OpenList on the Tailscale address instead of only 127.0.0.1, install the same handler on the travel device with the OpenList address set to the home PC's Tailscale IP, and add that origin to the browser's no-prompt protocol policy. The home PC must stay on. The author's own three-machine setup works exactly this way (tested); the single-PC guide doesn't include these steps.
+- **Local files**: just install Stash and scan the local disk. No OpenList, CloudDrive2 or handler needed.
 
 ## Getting started
 
